@@ -1,0 +1,7 @@
+bash files:
+-----------
+f  - filter file (U_0.his)
+r  - execute decomposition file
+pp - post process modes (from decomposition)
+pn - process nekdata: ensure implementation in solver matches current expected implementation
+ps - process statistics

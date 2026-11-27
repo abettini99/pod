@@ -1,0 +1,40 @@
+#!/bin/bash
+## Timer solution used in https://unix.stackexchange.com/questions/53841/how-to-use-a-timer-in-bash
+SECONDS=0
+
+if [ "$1" == "" ]; then
+ echo "Process (p) data statistics (s). Requires modes to have been calculated        "
+ echo "" 
+ echo "syntax:                                                                        "
+ echo "        ps {foldername} {#modes}                                               "
+ echo ""
+ echo "input:                                                                         "
+ echo "        {foldername} - folder to postprocess                                   "
+ echo "        {#modes} - number of modes to create statistics with                   "
+ exit
+fi
+
+# Filter TCF data
+if [ "$1" == "" ] || [ "$2" == "" ]; then
+   echo "missing foldername parameter"
+   exit
+else
+   python src/post/stats.py ./exports/$1 $2 
+fi
+
+#### ================= ####
+#### Timer Information ####
+#### ================= ####
+echo "" # extra whiteline
+if (( $SECONDS > 3600 )); then
+    let "hours=SECONDS/3600"
+    let "minutes=(SECONDS%3600)/60"
+    let "seconds=(SECONDS%3600)%60"
+    echo "statistics completed in $hours hour(s), $minutes minute(s) and $seconds second(s)" 
+elif (( $SECONDS > 60 )); then
+    let "minutes=(SECONDS%3600)/60"
+    let "seconds=(SECONDS%3600)%60"
+    echo "statistics completed in $minutes minute(s) and $seconds second(s)"
+else
+    echo "statistics completed in $SECONDS seconds"
+fi

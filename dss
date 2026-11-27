@@ -1,0 +1,38 @@
+#!/bin/bash
+## DATA SENSITIVITY STUDY
+
+LC_NUMERIC="en_US.UTF-8"
+
+## Input Variables
+PROCFOLDER=${1}
+DATARATIO=${2:--1}
+KEIGS=${3:-300}
+
+## Establish sensitivity list
+NFILESTOTAL=$(ls procdata/$1 -1 | wc -l)
+NFILESTOTAL=$((NFILESTOTAL-1))
+NFILESARRAY=($(seq 1000 1000 ${NFILESTOTAL}))
+
+#### ==== ####
+#### MAIN ####
+#### ==== ####
+echo ""
+echo "#### ========================================= ####"
+echo "#### BEGINNING DATA SENSITIVITY ANALYSIS SWEEP ####"
+echo "#### ========================================= ####"
+mkdir exports/${PROCFOLDER}_dss
+mkdir exports/${PROCFOLDER}_dss/postprocess
+mkdir exports/${PROCFOLDER}_dss/postprocess/slices
+mkdir exports/${PROCFOLDER}_dss/postprocess/pdfs
+
+echo -e "\nREFERENCE SOLUTION: NFILES = ${NFILESTOTAL}\n"
+## Get reference, with coefficients
+r ${PROCFOLDER} ${DATARATIO} ${KEIGS} ${NFILESTOTAL}
+mv exports/${PROCFOLDER}_n${NFILESTOTAL} exports/${PROCFOLDER}_dss/${PROCFOLDER}_ref
+
+## Get everything else up to reference data
+for NFILES in ${NFILESARRAY[*]}; do
+   echo -e "\nSOLUTION: NFILES = ${NFILES}\n"
+   r $PROCFOLDER ${DATARATIO} ${KEIGS} ${NFILES} 0
+   mv exports/${PROCFOLDER}_n${NFILES} exports/${PROCFOLDER}_dss/
+done

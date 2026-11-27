@@ -1,0 +1,8 @@
+exports/*
+!exports/.gitkeep
+nekdata/*
+!nekdata/.gitkeep
+procdata/*
+!procdata/.gitkeep
+rawdata/*
+!rawdata/.gitkeep

@@ -1,0 +1,47 @@
+#!/bin/bash
+## Timer solution used in https://unix.stackexchange.com/questions/53841/how-to-use-a-timer-in-bash
+SECONDS=0
+
+if [ "$1" == "" ]; then
+ echo "Process (p) data statistics (s). Requires filtering of dataset first (f)       "
+ echo "" 
+ echo "syntax:                                                                        "
+ echo "        dps tcf {Retau}                                                        "
+ echo ""
+ echo "input:                                                                         "
+ echo "        {Retau} - Friction velocity Reynolds number                            "
+ exit
+fi
+
+# Filter TCF data
+if [ $1 = "tcf" ]; then
+   if [ "$2" == "" ]; then
+      echo "missing Retau parameter"
+      exit
+   else
+      if [ -d ./exports/tau$2 ]; then
+	 # If the export path already exists, may as well abuse it
+         python src/pre/dns_statistics_tcf.py $2 ./exports/tau$2 
+      else
+	 # If not, then save dns to main folder
+         python src/pre/dns_statistics_tcf.py $2 . 
+      fi
+   fi
+fi
+
+#### ================= ####
+#### Timer Information ####
+#### ================= ####
+echo "" # extra whiteline
+if (( $SECONDS > 3600 )); then
+    let "hours=SECONDS/3600"
+    let "minutes=(SECONDS%3600)/60"
+    let "seconds=(SECONDS%3600)%60"
+    echo "statistics completed in $hours hour(s), $minutes minute(s) and $seconds second(s)" 
+elif (( $SECONDS > 60 )); then
+    let "minutes=(SECONDS%3600)/60"
+    let "seconds=(SECONDS%3600)%60"
+    echo "statistics completed in $minutes minute(s) and $seconds second(s)"
+else
+    echo "statistics completed in $SECONDS seconds"
+fi
