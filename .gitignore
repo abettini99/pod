@@ -6,3 +6,6 @@ procdata/*
 !procdata/.gitkeep
 rawdata/*
 !rawdata/.gitkeep
+
+__pycache__/
+*.py[cod]
