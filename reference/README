@@ -1,0 +1,14 @@
+Reference DNS for stats.py (not redistributed here: download them, unchanged, into this folder).
+
+Lee & Moser (2015), J. Fluid Mech. 774, 395-415 (stats.py --refkind lm, the default):
+	https://turbulence.oden.utexas.edu/channel2015/data/LM_Channel_0180_mean_prof.dat
+	https://turbulence.oden.utexas.edu/channel2015/data/LM_Channel_0180_vel_fluc_prof.dat
+	('%' comment lines; the columns y/delta y^+ U dU/dy W P, and y/delta y^+ u'u' v'v' w'w' u'v' u'w' v'w' k, in wall
+	units; a .txt copy of the same name is read too)
+
+Moser, Kim & Mansour (1999), Phys. Fluids 11, 943-945 (stats.py --refkind mkm):
+	chan180.means and chan180.reystress from the MKM chan180 profiles on https://turbulence.oden.utexas.edu/
+	('#' comment lines; y y+ Umean dUmean/dy Wmean dWmean/dy Pmean, and y y+ R_uu R_vv R_ww R_uv R_uw R_vw)
+
+stats.py finds the columns by the header's names (else by these positions), takes Re_tau from the header line
+"Re_tau = ...", and integrates U_bulk+ (trapezoidal) and C_f = 2/U_bulk+^2 from the profile itself.

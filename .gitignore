@@ -6,6 +6,7 @@ procdata/*
 !procdata/.gitkeep
 rawdata/*
 !rawdata/.gitkeep
+export
 
 __pycache__/
 *.py[cod]
